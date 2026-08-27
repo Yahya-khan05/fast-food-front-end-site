@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BiteZone - Fast Food Restaurant</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="frontpage.css">
+
+    <style>
+     
+    </style>
+  </head>
+
+  <body>
+    <header
+      id="top"
+      class="p-3 bg-dark text-white d-flex align-items-center justify-content-between"
+    >
+      <div id="left">
+        <a href="#body"><img src="headers_logo.gif" alt="logo" /></a>
+      </div>
+
+      <div id="middle">
+        <a href="#foods"
+          ><button type="button" class="btn btn-outline-light me-2">
+            Find Food
+          </button></a
+        >
+        <a href="#reviews"
+          ><button type="button" class="btn btn-outline-light me-2">
+            Reviews
+          </button></a
+        >
+
+        <a href="#AboutUs"
+          ><button type="button" class="btn btn-outline-light me-2">
+            About Us
+          </button></a
+        >
+        <a href="#Footers"
+          ><button type="button" class="btn btn-outline-light">
+            Contact Us
+          </button></a
+        >
+      </div>
+
+      <div style="position: relative;">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search food"
+          class="form-control w-100 mx-3"
+        />
+        <div id="search-results" class="search-results"></div>
+      </div>
+
+      <div
+        id="for-cart"
+        class="me-3"
+        style="position: relative; cursor: pointer"
+        data-bs-toggle="modal"
+        data-bs-target="#cartModal"
+      >
+        <i class="bi bi-cart-fill fs-4"></i>
+        <span id="cart-count">0</span>
+      </div>
+
+      <div id="right">
+        <button
+          class="btn btn-outline-light me-2"
+          data-bs-toggle="modal"
+          data-bs-target="#authModal"
+          data-auth-tab="login"
+        >
+          Login
+        </button>
+        <button
+          class="btn btn-warning text-dark"
+          data-bs-toggle="modal"
+          data-bs-target="#authModal"
+          data-auth-tab="signup"
+        >
+          Sign Up
+        </button>
+      </div>
+    </header>
+    
+    <div id="body" class="body">
+      <!-- for intro section -->
+      <div class="intro-container">
+        <div class="intro-content">
+          <h1>Bite<span>Zone</span></h1>
+          <h2>Fast, Fresh & Fantastic!</h2>
+          <p>
+            Welcome to your new favorite fast food destination where quality
+            meets convenience. We serve up mouth-watering burgers, crispy fries,
+            and refreshing shakes made with premium ingredients and a dash of
+            love.
+          </p>
+          <div class="intro-features">
+            <div class="feature">
+              <i class="bi bi-clock-fill"></i>
+              <span>Quick Service</span>
+            </div>
+            <div class="feature">
+              <i class="bi bi-star-fill"></i>
+              <span>Premium Quality</span>
+            </div>
+            <div class="feature">
+              <i class="bi bi-truck"></i>
+              <span>Fast Delivery</span>
+            </div>
+          </div>
+          <a href="#foods" class="cta-button">Order Now</a>
+        </div>
+        <div class="intro-image"></div>
+      </div>
+
+      <!-- here's the main four buttons for categories  -->
+      <div id="foods" class="fourbtns">
+        <h2>Our Popular Categories</h2>
+        <!-- Pizza -->
+        <button class="btn" data-category="pizzas"></button>
+        <!-- Burgers -->
+        <button class="btn" data-category="burgers"></button>
+        <!-- Wings -->
+        <button class="btn" data-category="wings"></button>
+        <!-- Fries -->
+        <button class="btn" data-category="fries"></button>
+        <!-- Deals -->
+        <button class="btn" data-category="deals"></button>
+      </div>
+    </div>
+
+    <!-- Pizzas Section -->
+    <section id="pizzas-section" class="menu-section">
+      <div class="section-header">
+        <h2>Artisan <span>Pizza</span> Collection</h2>
+        <p>
+          Handcrafted with premium ingredients and baked to perfection in our
+          stone-fired ovens
+        </p>
+      </div>
+      <div id="pizzas-container" class="menu-container"></div>
+    </section>
+
+    <!-- Burgers Section -->
+    <section id="burgers-section" class="menu-section">
+      <div class="section-header">
+        <h2>Gourmet <span>Burger</span> Selection</h2>
+        <p>
+          Handcrafted burgers made with premium beef, fresh ingredients, and
+          artisan buns
+        </p>
+      </div>
+      <div id="burgers-container" class="menu-container"></div>
+    </section>
+
+    <!-- Wings Section -->
+    <section id="wings-section" class="menu-section">
+      <div class="section-header">
+        <h2>Signature <span>Wings</span></h2>
+        <p>Crispy, juicy wings tossed in your choice of signature sauces</p>
+      </div>
+      <div id="wings-container" class="menu-container"></div>
+    </section>
+
+    <!-- Fries Section -->
+    <section id="fries-section" class="menu-section">
+      <div class="section-header">
+        <h2>Gourmet <span>Fries</span></h2>
+        <p>Crispy golden fries with delicious toppings and dips</p>
+      </div>
+      <div id="fries-container" class="menu-container"></div>
+    </section>
+    <!-- deals section -->
+    <section id="deals-section" class="menu-section">
+      <div class="section-header">
+        <h2>Special <span>Deals & Combos</span></h2>
+        <p>Get more for less with our exclusive meal deals</p>
+      </div>
+      <div id="deals-container" class="menu-container"></div>
+    </section>
+    
+    <!-- ==============================
+                  reviews            
+       ============================== -->
+    <section id="reviews" class="reviews-section">
+      <div class="section-header">
+        <h2>Customer <span>Reviews</span></h2>
+        <p>
+          See what our valued customers have to say about their BiteZone
+          experience
+        </p>
+      </div>
+
+      <div class="reviews-container">
+        <div class="reviews-grid">
+          <!-- Review 1 -->
+          <div class="review-card">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  alt="John Doe"
+                />
+              </div>
+              <div class="reviewer-details">
+                <h4>John Doe</h4>
+                <div class="rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <div class="review-content">
+              <p>
+                "The best fast food I've ever had! The burgers are juicy, the
+                pizzas are perfectly crispy, and the service is exceptional.
+                Highly recommend!"
+              </p>
+            </div>
+            <div class="review-date">Posted: 2 days ago</div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="review-card">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">
+                <img
+                  src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  alt="Sarah Johnson"
+                />
+              </div>
+              <div class="reviewer-details">
+                <h4>Sarah Johnson</h4>
+                <div class="rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+              </div>
+            </div>
+            <div class="review-content">
+              <p>
+                "The pizza was absolutely delicious! Fresh ingredients and
+                perfect crust. Delivery was quick and the food was still hot.
+                Will definitely order again!"
+              </p>
+            </div>
+            <div class="review-date">Posted: 1 week ago</div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="review-card">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">
+                <img
+                  src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  alt="Mike Chen"
+                />
+              </div>
+              <div class="reviewer-details">
+                <h4>Mike Chen</h4>
+                <div class="rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <div class="review-content">
+              <p>
+                "The wings were incredible! Perfectly cooked with amazing
+                flavor. The deals section has great offers too. Best fast food
+                in town!"
+              </p>
+            </div>
+            <div class="review-date">Posted: 3 days ago</div>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="review-card">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">
+                <img
+                  src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  alt="Emily Davis"
+                />
+              </div>
+              <div class="reviewer-details">
+                <h4>Emily Davis</h4>
+                <div class="rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="far fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <div class="review-content">
+              <p>
+                "Loved the veggie options! The Mediterranean pizza was fresh and
+                flavorful. Great portion sizes and reasonable prices. Will be
+                back soon!"
+              </p>
+            </div>
+            <div class="review-date">Posted: 5 days ago</div>
+          </div>
+        </div>
+
+        <div class="reviews-cta">
+          <h3>Share Your Experience</h3>
+          <p>
+            Enjoyed your meal? Leave us a review and help others discover
+            BiteZone!
+          </p>
+          <button class="review-btn" id="write-review-btn">
+            <i class="fas fa-pencil-alt"></i>
+            Write a Review
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+              About Us 
+       ==============================-->
+    <section id="AboutUs" class="chef-section">
+      <div class="section-header">
+        <h1 class="section-title">Meet Our Culinary Artists</h1>
+        <p class="section-subtitle">
+          Our all-female team of master chefs brings innovation, passion, and
+          exceptional talent to every dish we create at
+          <span class="accent-gradient">BiteZone</span>.
+        </p>
+      </div>
+
+      <div class="chefs-grid">
+        <!-- Chef 1 -->
+        <div class="chef-card">
+          <div class="chef-image">
+            <img
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="Executive Chef Sophia"
+            />
+            <div class="chef-overlay">
+              <h3 class="chef-name">Sophia</h3>
+              <p class="chef-role">Executive Chef</p>
+            </div>
+          </div>
+          <div class="chef-details">
+            <div class="chef-specialty">
+              <div class="chef-icon">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <div class="specialty-text">Gourmet Burger Specialist</div>
+            </div>
+            <p class="chef-bio">
+              With 12 years of international experience, Sophia brings world
+              flavors to our signature burgers.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chef 2 -->
+        <div class="chef-card">
+          <div class="chef-image">
+            <img
+              src="https://images.unsplash.com/photo-1542596768-5d1d21f1cf98?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="Head Pastry Chef Isabella"
+            />
+            <div class="chef-overlay">
+              <h3 class="chef-name">Isabella</h3>
+              <p class="chef-role">Pastry Chef</p>
+            </div>
+          </div>
+          <div class="chef-details">
+            <div class="chef-specialty">
+              <div class="chef-icon">
+                <i class="fas fa-ice-cream"></i>
+              </div>
+              <div class="specialty-text">Artisan Desserts & Shakes</div>
+            </div>
+            <p class="chef-bio">
+              Trained in Paris, Isabella creates decadent desserts that are
+              almost too beautiful to eat.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-pinterest-p"></i></a>
+              <a href="#"><i class="fas fa-heart"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chef 3 -->
+        <div class="chef-card">
+          <div class="chef-image">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="Pizza Chef Olivia"
+            />
+            <div class="chef-overlay">
+              <h3 class="chef-name">Olivia</h3>
+              <p class="chef-role">Pizza Artisan</p>
+            </div>
+          </div>
+          <div class="chef-details">
+            <div class="chef-specialty">
+              <div class="chef-icon">
+                <i class="fas fa-pizza-slice"></i>
+              </div>
+              <div class="specialty-text">Wood-Fired Pizza Expert</div>
+            </div>
+            <p class="chef-bio">
+              Olivia brings authentic Italian techniques with a modern twist to
+              our pizza creations.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-tiktok"></i></a>
+              <a href="#"><i class="fas fa-share-alt"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+               footer                  
+         ======================== -->
+    <footer id="Footers" class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>BiteZone</h3>
+          <p>
+            Delivering delicious fast food with premium quality ingredients and
+            exceptional service since 2023.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#body">Home</a></li>
+            <li><a href="#foods">Menu</a></li>
+            <li><a href="#AboutUs">About Us</a></li>
+            <li><a href="#Footers">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p><i class="bi bi-geo-alt"></i> 123 Food Street, City, Country</p>
+          <p><i class="bi bi-telephone"></i> +1 (555) 123-4567</p>
+          <p><i class="bi bi-envelope"></i> info@bitezone.com</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Opening Hours</h4>
+          <p>Monday - Friday: 10am - 11pm</p>
+          <p>Saturday - Sunday: 11am - 12am</p>
+          <div class="app-download">
+            <p>Download Our App</p>
+            <div class="app-buttons">
+              <a href="#"
+                ><img
+                  src="https://via.placeholder.com/120x40/000000/ffffff?text=App+Store"
+                  alt="App Store"
+              /></a>
+              <a href="#"
+                ><img
+                  src="https://via.placeholder.com/120x40/000000/ffffff?text=Google+Play"
+                  alt="Google Play"
+              /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2023 BiteZone. All rights reserved. |
+          <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- =================================
+       |     Cart MODAL           |
+       ================================= -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Your Shopping Cart</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="empty-cart-message" class="text-center py-4">
+              <i class="bi bi-cart-x" style="font-size: 3rem"></i>
+              <p class="mt-3">Your cart is empty</p>
+            </div>
+            <div id="cart-items-container" style="display: none">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Price</th>
+                      <th>Quantity</th>
+                      <th>Total</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="cart-items-list">
+                    <!-- Cart items will be inserted here -->
+                  </tbody>
+                </table>
+              </div>
+              <div
+                class="d-flex justify-content-between align-items-center mt-4"
+              >
+                <h5>Total: <span id="cart-total">$0.00</span></h5>
+                <button class="btn btn-primary" id="checkout-btn">Proceed to Checkout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login/Signup Modal -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <ul class="nav nav-tabs" id="authTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  id="login-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#login"
+                  type="button"
+                  role="tab"
+                >
+                  Login
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="signup-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#signup"
+                  type="button"
+                  role="tab"
+                >
+                  Sign Up
+                </button>
+              </li>
+            </ul>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="tab-content" id="authTabsContent">
+              <div class="tab-pane fade show active" id="login" role="tabpanel">
+                <form id="login-form">
+                  <div class="mb-3">
+                    <label for="login-email" class="form-label"
+                      >Email address</label
+                    >
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="login-email"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="login-password" class="form-label"
+                      >Password</label
+                    >
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="login-password"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">
+                    Login
+                  </button>
+                </form>
+              </div>
+              <div class="tab-pane fade" id="signup" role="tabpanel">
+                <form id="signup-form">
+                  <div class="mb-3">
+                    <label for="signup-name" class="form-label"
+                      >Full Name</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="signup-name"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="signup-email" class="form-label"
+                      >Email address</label
+                    >
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="signup-email"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="signup-password" class="form-label"
+                      >Password</label
+                    >
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="signup-password"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="signup-phone" class="form-label"
+                      >Phone Number</label
+                    >
+                    <input type="tel" class="form-control" id="signup-phone" />
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">
+                    Sign Up
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS (required for modal to work) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    
+    </script>
+  </body>
+</html>
